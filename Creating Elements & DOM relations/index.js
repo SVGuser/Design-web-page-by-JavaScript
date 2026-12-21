@@ -1,0 +1,12 @@
+const firstDiv = document.querySelector('div');
+const subHeading = document.createElement('h3');
+subHeading.textContent = 'Buy high quality organic fruits online';
+subHeading.style.fontStyle = "italic";
+firstDiv.appendChild(subHeading);
+const divs = document.querySelectorAll('div');
+const secondDiv = divs[1];
+const unorderedList = secondDiv.querySelector('ul');
+const paragraph = document.createElement('p');
+paragraph.textContent = 'Total fruits: 4';
+paragraph.id = 'fruits-total';
+secondDiv.insertBefore(paragraph, unorderedList);
