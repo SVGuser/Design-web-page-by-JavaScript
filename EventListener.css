@@ -1,0 +1,28 @@
+const fruitItems = document.querySelectorAll('.fruit');
+
+fruitItems.forEach((item) => {
+    const editBtn = document.createElement('button');
+    editBtn.textContent = 'Edit';
+    editBtn.className = 'edit-btn';
+    item.appendChild(editBtn);
+});
+const form = document.querySelector('form');
+const fruitsList = document.querySelector('ul');
+const fruitInput = form.querySelector('input');
+form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    
+    if (fruitInput.value.trim() === '') return;
+    const newLi = document.createElement('li');
+    newLi.className = 'fruit';
+    newLi.innerHTML = fruitInput.value  +'<button class="delete-btn">x</button><button class="edit-btn">Edit</button>';
+    fruitsList.appendChild(newLi);
+    fruitInput.value = '';
+});
+
+fruitsList.addEventListener('click', function (event) {
+    if (event.target.classList.contains('delete-btn')) {
+        const fruitToDelete = event.target.parentElement;
+        fruitsList.removeChild(fruitToDelete);
+    }
+});
